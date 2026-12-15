@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A private recap of your browsing habits. Replay your months, discover your top sites, and guess what comes next.">
+<meta name="theme-color" content="#101013">
+<title>Browser Wrapped — Your internet, in review.</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="shell site-header">
+<a class="brand" href="./" aria-label="Browser Wrapped home"><img src="assets/icon.png" width="39" height="39" alt=""><span>browser<span class="brand-accent">wrapped.</span></span></a>
+<nav aria-label="Main navigation"><a href="#features">Features</a><a href="demo.html">Demo</a><a href="privacy.html">Privacy</a><a class="nav-download" href="#install">Get the beta <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+<section class="shell hero">
+<div class="hero-copy">
+<div class="version"><span></span> v0.5.0 / beta</div>
+<h1>Your internet,<br><em>in review.</em></h1>
+<p>Meet the websites that defined your month. Relive your browsing habits, find your favorites and predict where you'll go next.</p>
+<div class="actions"><a class="button primary" href="downloads/Browser-Wrapped-v0.5.0.zip" download>Download beta <span aria-hidden="true">↓</span></a><a class="button secondary" href="demo.html">Try the demo <span aria-hidden="true">↗</span></a></div>
+<p class="compatibility">Free · desktop Chrome &amp; Opera · manual install</p>
+</div>
+<div class="hero-visual">
+<div class="visual-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>November '26 / recap</span><span class="sample">Sample data</span></div>
+<img src="assets/01-overview.webp" alt="Browser Wrapped overview with a lime flower mascot, five ranked sites and a daily visit chart" width="1280" height="800">
+<div class="visual-bottom"><span>YOUR MONTH, REPLAYED.</span><a href="demo.html">Explore it yourself ↗</a></div>
+</div>
+</section>
+<section id="features" class="shell section">
+<div class="section-intro"><div><p class="eyebrow">Inside Browser Wrapped</p><h2>A little more<br>than a top five.</h2></div><p>Go from a quick recap to the tiniest details. No account, no feed to scroll, just your own browsing history.</p></div>
+<div class="feature-gallery">
+<div class="feature-list" aria-label="Feature previews">
+<button class="feature-tab" aria-pressed="true" data-image="01-overview.webp" data-title="Your month in review" data-caption="Compare your top sites and daily activity, then play your personalized slideshow."><span><strong>Monthly recaps</strong><small>Your top five, any time.</small></span><span class="arrow">↗</span></button>
+<button class="feature-tab" aria-pressed="false" data-image="02-pages.webp" data-title="A closer look at each site" data-caption="See recognized page sections and explore rankings in more detail."><span><strong>Beyond domains</strong><small>Discover your favorite pages.</small></span><span class="arrow">↗</span></button>
+<button class="feature-tab" aria-pressed="false" data-image="03-forecast.webp" data-title="Look ahead" data-caption="Forecast the rest of your month or save your own visit prediction for a future reveal."><span><strong>Predictions</strong><small>Think you know what's next?</small></span><span class="arrow">↗</span></button>
+<button class="feature-tab" aria-pressed="false" data-image="04-guess.webp" data-title="Guess before the reveal" data-caption="Put your knowledge of your own browsing habits to the test, then see the real order."><span><strong>Guess &amp; play</strong><small>How well do you know yourself?</small></span><span class="arrow">↗</span></button>
+<button class="feature-tab" aria-pressed="false" data-image="05-streak.webp" data-title="Discover your patterns" data-caption="Uncover streaks, your busiest days, badges and more ways to revisit your history."><span><strong>Records &amp; badges</strong><small>Find the habits hiding in plain sight.</small></span><span class="arrow">↗</span></button>
+</div>
+<figure class="feature-preview"><div class="preview-image"><img id="feature-image" src="assets/01-overview.webp" alt="Sample extension: Your month in review" width="1280" height="800" loading="lazy"><span class="sample">Sample data</span></div><figcaption aria-live="polite"><strong id="feature-title">Your month in review</strong><p id="feature-caption">Compare your top sites and daily activity, then play your personalized slideshow.</p><a class="textlink" href="demo.html">Try every feature ↗</a></figcaption></figure>
+</div>
+<div class="extras"><article><span class="mini-icon">↗</span><h3>Share the highlights</h3><p>Make a share card for your rankings, badges or Guess score. Choose what to hide before exporting.</p></article><article><span class="mini-icon purple">◐</span><h3>Make it yours</h3><p>Pick a theme, customize site icons, exclude websites and switch on streamer mode to hide labels.</p></article><article><span class="mini-icon peach">∞</span><h3>Go back in time</h3><p>Explore all-time favorites, custom date ranges, saved months and the rise and fall of your rankings.</p></article></div>
+</section>
+<section class="shell privacy-section">
+<div class="privacy-card"><div class="privacy-visual" aria-hidden="true"><img src="assets/icon.png" width="128" height="128" alt=""><span>LOCAL<br>BY DESIGN</span></div><div class="privacy-copy"><p class="eyebrow">Private by design</p><h2>Your data.<br>Your browser.</h2><p>Browser Wrapped builds your recap locally, using the recorded history you choose to grant access to. There are no accounts, analytics, ads or history uploads.</p><p>Saved predictions perform periodic local history checks. You can stop them by removing the prediction or disconnecting history.</p><a class="textlink" href="privacy.html">Read the privacy policy ↗</a></div></div>
+</section>
+<section id="install" class="shell section install-section">
+<div class="section-intro"><div><p class="eyebrow">Get started</p><h2>Make your first<br>recap.</h2></div><p>Browser Wrapped is a free beta for desktop Chromium browsers. Try fictional data in the demo, or install the extension to see your own.</p></div>
+<div class="install-grid"><article class="step"><span>01 / DOWNLOAD</span><h3>Grab the ZIP.</h3><p>Download the beta and extract it to a permanent folder on your computer.</p><a class="button primary" href="downloads/Browser-Wrapped-v0.5.0.zip" download>Download v0.5.0 ↓</a></article><article class="step"><span>02 / INSTALL</span><h3>Load the extension.</h3><p>Open your browser's extensions page.</p><div class="browser-addresses"><code>opera://extensions</code><code>chrome://extensions</code></div><p>Enable Developer mode, choose Load unpacked and select the extracted <code>BrowserWrapped</code> folder.</p></article><article class="step"><span>03 / EXPLORE</span><h3>It's your internet.</h3><p>Open Browser Wrapped from the extensions menu. Choose a sample first, or grant history access to see your own recap.</p><a class="textlink" href="demo.html">Explore the sample ↗</a></article></div>
+<p class="install-note">This beta uses manual installation. Only install extensions from sources you trust, and respect your browser's security or administrator restrictions. An official browser store listing is not available yet.</p>
+<div class="faq"><h2>A few things to know.</h2><details><summary>How far back can my recap go?</summary><p>Browser Wrapped can only use history still available in your browser profile. Cleared, missing and older visits may be unavailable. Saved months can preserve recap totals locally.</p></details><details><summary>Does the extension track how long I use a website?</summary><p>It counts recorded visits, rather than screen time or time spent reading a page. Reloads or repeat navigation can affect visit totals.</p></details><details><summary>Can I use it without giving history access?</summary><p>Yes. The interactive demo uses fictional visits, and the installed extension also has a sample mode. A personal recap requires optional history access.</p></details><details><summary>How do I update an existing installation?</summary><p>Keep the original unpacked folder in its existing location, close recap tabs, and replace its files with those in the new version. Use Reload on the extensions page. Keep the existing extension installed to preserve its local data. The beta does not auto-update.</p></details><details><summary>Found a bug?</summary><p>Open the help menu inside Browser Wrapped to draft a report locally. Review it before sharing and remove personal browsing details. You can report reproducible problems in the project's <a href="https://github.com/lumi-purr/Browser-Wrapped/issues">GitHub issues</a>.</p></details></div>
+</section>
+<section class="shell final-cta"><div><h2>Ready for your<br>own wrapped?</h2><p>Go see what your internet looks like.</p></div><a class="button light" href="demo.html">Play the demo ↗</a></section>
+</main>
+<footer class="shell footer"><a class="brand" href="./"><img src="assets/icon.png" width="33" height="33" alt=""><span>browser<span class="brand-accent">wrapped.</span></span></a><div class="footer-links"><a href="https://github.com/lumi-purr/Browser-Wrapped">GitHub ↗</a><a href="changelog.html">Release notes</a><a href="privacy.html">Privacy</a></div><p>Created by lumi · Independent browser extension.</p></footer>
+</body>
+</html>

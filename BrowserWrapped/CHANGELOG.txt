@@ -1,0 +1,34 @@
+Browser Wrapped  /  Release notes
+
+0.5.0   15 December 2026
+
+• Monthly forecast projects visit counts and rank changes from recent pace.
+• Rewind a previous month and compare estimates with recorded results.
+• Site details include ranking history, busiest days and a Predict shortcut.
+• A skippable first-visit tour and Find a feature live in the help menu.
+• The privacy policy opens before granting access or from Help.
+• Permanently incomplete guesses stop counting and keep their reveal date.
+• Large scans use smaller daily records and let the browser update between
+  batches. A stalled history request can be cancelled or retried.
+
+0.4.0
+
+• Added precise and rounded personal predictions with local result reveals.
+• Added monthly rank arrows, website breakdowns and a year heatmap.
+• Added streamer mode, separate subdomains and custom site icons.
+• Added badge rarity and exports for badges, Guess, Rivals and personality.
+• Introduced the lime smiley, quick tour, local bug reports and release notes.
+
+0.3.0
+
+• Added week, month, year and custom dates, rankings and exclusions.
+• Added Guess, Race, Rivals, Records and Badges.
+• Added local backgrounds, themes, commentary and share card layouts.
+
+0.2.0
+
+• Added the slideshow, top pages and all-time favorites.
+
+0.1.0
+
+• First private desktop extension build with monthly site rankings.

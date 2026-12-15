@@ -1,0 +1,34 @@
+Browser Wrapped 0.5.0  /  Privacy policy  /  December 15, 2026
+
+Your browsing data stays in this browser profile. Browser Wrapped has no account, analytics, advertising, cloud sync or upload service. The sample uses fictional visits.
+
+Browser history
+
+If you grant history access, the extension reads web addresses, visit times and visit details when building or refreshing your recap. It groups visits by site, date, hour and recognized page sections. It only uses the recorded history of this browser, skipping embedded frames and visits marked as coming from other devices. Browser Wrapped never edits history.
+
+Full URLs, page titles, search terms and individual visit logs are not saved by Browser Wrapped. Recognized sections such as /avatar can appear in the recap. Catalog item numbers used to calculate a badge are discarded after counting. Site icons come from the extension, generated initials or your chosen pictures.
+
+Forecasts and saved predictions
+
+Monthly forecasts use the already loaded recap. They do not start background checks. Saving a personal prediction opts the chosen site into periodic checks. A check searches local history for the domain and counts eligible visits to that site within the specified dates.
+
+While you have history access and a prediction can still be scored, an alarm requests a check every 12 hours. Checks also run at browser startup, when the extension opens or becomes visible, when access returns and when an open recap reaches a reveal date. Closing the recap tab does not stop these checks. Browser downtime or sleep can delay them.
+
+A prediction stores the site, a local ID, your guess, mode, grouping, dates, running total, last check and result status in local IndexedDB. Exclusions and masks do not cancel a prediction. Choose Predict → Remove to stop and delete it.
+
+Clearing history leaves saved counts in place. A detected full history clear, loss of access, a gap over 60 days or a failed final lookup can make a prediction unscorable. Counting then stops for that guess, even after reconnecting. Individual visits deleted before a check may be missed.
+
+If only incomplete guesses remain, a local alarm can mark the next reveal without reading history. Disconnecting history or removing every pending guess cancels the alarm. You can still open incomplete results on the reveal date while disconnected.
+
+Local settings and saved months
+
+Local storage can hold your settings, welcome dismissal, optional display name, scaled images, mask and exclusion lists, collected badge IDs and prediction defaults. Saved months contain top sites, counts, daily totals, story highlights and optional named page groups. Anyone with access to your browser profile may be able to see this information.
+
+Saved records remain until removed, even if you disconnect or clear browsing history. Removing the extension or clearing its stored data can also remove those records.
+
+Your controls
+
+• Use the question mark menu to disconnect history. On the start screen, choose My predictions to delete guesses after disconnecting.
+• Open Saved months, choose a snapshot and select Saved to delete it.
+• Use Customize, Site settings, Exclusions and Badges to remove images, masks, exclusions or collected badges. Streamer mode hides labels on screen and preserves visit totals. It does not erase entries.
+• Images and bug report drafts are created locally. Closing the report clears its draft. Review downloads and clipboard contents before sharing. Downloaded files stay where you save them.

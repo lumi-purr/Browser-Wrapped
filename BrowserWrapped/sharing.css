@@ -1,0 +1,38 @@
+.badgeActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rarityNote{display:block;font-size:14px;margin-top:5px}
+.medalTags{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
+.medalRarity{font:700 12px DM;line-height:1.2;border-radius:20px;padding:4px 10px;color:color-mix(in srgb,var(--tier) 78%,white);background:color-mix(in srgb,var(--tier) 11%,transparent)}
+#extraCardBox{width:min(786px,95vw);overscroll-behavior:contain;padding:24px 30px 29px}
+#extraCardBox .dialogHead .circle{font:400 25px DM;min-width:38px}
+.extraCardBody{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);align-items:center;gap:26px}
+.extraPreview{display:grid;place-items:center;border:1px solid #38383d;background:#121215;border-radius:16px;padding:12px}
+#extraCard{display:block;width:100%;height:auto;max-width:min(100%,55vh);border-radius:9px}
+#extraCardBox .options h3{margin:0 0 7px;font-size:19px}
+.extraSize{font:13px Mono;color:var(--muted);margin-bottom:18px}
+#extraCardBox label.extraChoose{display:block;font-size:14px;padding:0 0 12px}
+.extraChoose select{display:block;width:100%;min-width:0;margin-top:6px;background:#121216;border:1px solid #43434c;color:#f6f6f8;padding:10px 12px;border-radius:11px;font:15px DM}
+#downloadExtraCard{width:100%}
+@media(max-width:720px){
+ #extraCardBox{padding:18px 20px 22px}
+ .extraCardBody{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:17px}
+ #extraCardBox .options{padding-top:0}
+}
+@media(max-width:570px){
+ .badgeActions{gap:7px}
+ .badgeActions .outline{font-size:13px;padding:0 12px;min-height:37px}
+ .medalRarity{font-size:11px;padding:3px 6px}
+ .medalTags{gap:5px}
+ .extraCardBody{display:flex;flex-direction:column;gap:16px}
+ .extraPreview{padding:0;border:none;width:100%;background:transparent}
+ #extraCard{max-width:min(80%,32vh,250px)}
+ #extraCardBox .dialogHead h2{font-size:23px}
+ #extraCardBox .dialogHead{margin-bottom:12px}
+ #extraCardBox .options{align-self:stretch}
+ .extraSize{margin-bottom:10px}
+ #extraCardBox .options p{margin:8px 0 14px}
+}
+@media(max-width:380px){
+ .medal .badgeArt{width:36px}
+ .medalRarity{font-size:10px;padding:3px 5px}
+ .medal,.album{padding:11px 10px}
+}

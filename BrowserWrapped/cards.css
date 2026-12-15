@@ -1,0 +1,37 @@
+#exportBox{width:min(810px,95vw);overscroll-behavior:contain;padding:24px 30px 29px}
+#exportBox .dialogHead{margin-bottom:18px}
+#exportBox .exportBody{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#exportBox .cardPreview{display:flex;align-items:center;justify-content:center;background:#121215;border:1px solid #36363b;border-radius:16px;overflow:hidden;padding:12px}
+#exportBox #card{width:100%;max-width:min(100%,55vh);height:auto;max-height:none;border-radius:10px;display:block}
+#exportBox[data-layout=story] #card{max-width:min(100%,35vh)}
+#exportBox[data-layout=poster] #card{max-width:min(100%,60vh)}
+#exportBox .options{padding:0}
+#exportBox .options .cardTypes{display:flex;align-items:stretch;gap:3px;background:#111115;padding:4px;border-radius:13px}
+#exportBox .cardTypes button{flex:1;border-radius:10px;gap:7px;min-height:38px;padding:0 5px;font-size:13px;letter-spacing:-.1px;color:#c0c0c9}
+#exportBox .cardTypes button:hover{background:#39393f;color:var(--ink)}
+#exportBox .cardTypes button[aria-pressed=true]{background:var(--mint);color:var(--dark)}
+#exportBox .cardRatio{height:16px;aspect-ratio:4/5;display:block;box-sizing:border-box;border:1.6px solid currentColor;border-radius:2px}
+#exportBox [data-layout=poster] .cardRatio{height:14px;aspect-ratio:1}
+#exportBox [data-layout=story] .cardRatio{aspect-ratio:9/16}
+#exportBox .exportSize{color:var(--muted);font:12px Mono,monospace;letter-spacing:.03em;margin:9px 0 20px}
+#exportBox h3{margin:0 0 6px}
+#exportBox .options label{line-height:1.3;padding:6px 0}
+#exportBox .options p{margin:12px 0}
+#exportBox .options .counts{padding-top:15px}
+#exportBox #downloadCard{width:100%}
+@media(max-width:730px){
+ #exportBox{padding:18px 20px 22px}
+ #exportBox .exportBody{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:18px}
+ #exportBox .cardTypes button{gap:5px;padding:0 3px;font-size:12px}
+ #exportBox .options label{font-size:14px}
+}
+@media(max-width:570px){
+ #exportBox .exportBody{display:flex;flex-direction:column;gap:18px}
+ #exportBox .cardPreview{border:none;padding:0;background:transparent;border-radius:10px}
+ #exportBox #card{max-width:min(80%,31vh,250px)}
+ #exportBox[data-layout=story] #card{max-width:min(82%,23vh,226px)}
+ #exportBox[data-layout=poster] #card{max-width:min(82%,33vh,245px)}
+ #exportBox .options{align-self:stretch}
+ #exportBox .exportSize{margin:6px 0 12px}
+ #exportBox .dialogHead{margin-bottom:12px}
+}

@@ -1,0 +1,114 @@
+.pModes,.fcBar,.fcControls,.fcFlag,.fcTag,.fcTimeline,.fcIntro,.fcNumbers,.fcTotals,.fcWho,.fcFooter,.fcKey,.fcKey span{display:flex;align-items:center}
+.pModes{padding:4px;gap:3px;background:#222226;border:1px solid #35353b;border-radius:16px;width:fit-content;max-width:100%;margin:0 0 24px}
+.pModes button{min-height:37px;color:#c2c1c7;gap:8px;border-radius:12px;padding:6px 17px;letter-spacing:-.25px}
+.pModes button[aria-pressed=true]{background:var(--mint);color:#121115}
+.pModes button:enabled:hover:not([aria-pressed=true]){background:#38383d;color:white}
+.pModes svg{width:16px;height:16px}
+.pModes #pForecast[aria-pressed=false] svg{color:var(--lilac)}
+.pModes button:focus-visible{outline-offset:2px}
+.fcBar,.fcIntro,.fcFlag,.fcTag,.fcFooter{justify-content:space-between;gap:16px}
+.fcBar{flex-wrap:wrap;margin-bottom:21px}
+.fcBar h1{font-size:clamp(36px,3.6vw,50px)}
+.fcSub,.fcRule,.fcLeft,.fcKey{color:#b8b7c0}
+.fcSub{margin-top:8px;font-size:16px}
+.fcControls{gap:10px;flex-wrap:wrap;min-width:0}
+.fcControls select{font:700 14px DM,sans-serif;color:var(--ink);background:#1d1d21;border:1px solid #3d3d44;border-radius:12px;padding:11px;max-width:100%;cursor:pointer}
+.fcTimeline{gap:23px;border-top:1px solid var(--line);padding-top:16px;margin:0 0 25px}
+.fcTimeline input{accent-color:var(--mint);min-width:55px;flex:1;cursor:ew-resize}
+.fcDate,.fcLeft,.fcFlag,.fcRank,.fcMove{font:14px Mono,monospace}
+.fcDate{color:var(--mint)}
+.fcView{display:grid;grid-template-columns:38% minmax(0,1fr);gap:clamp(28px,4vw,63px)}
+.fcView .noHistory{grid-column:1/-1}
+.fcFocus{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;gap:6px;position:relative;color:#131316;overflow:hidden;border-radius:23px;background:var(--mint);min-height:355px}
+.fcFocus:after{content:'';pointer-events:none;background-image:url(grain.png);mix-blend-mode:multiply;opacity:.10;position:absolute;inset:0}
+.fcFlag,.fcTag,.fcCopy{margin-inline:7cqw}
+.fcFlag{border-bottom:2px dashed #15141978;padding:5cqw 0 3.5cqw;font:3.45cqw Mono,monospace;letter-spacing:.055em}
+.fcFlag b{font-weight:400}
+.fcEmblem{display:flex;align-items:center;flex:1;justify-content:center}
+.fcEmblem svg{width:100%;height:auto;stroke:currentColor;display:block;overflow:visible}
+.fcCopy{margin-top:1cqw}
+.fcCopy h2{font:bold 10.2cqw/.98 Space,sans-serif;letter-spacing:-.065em;text-wrap:balance}
+.fcFact{margin-top:3cqw;font:700 clamp(15px,4.5cqw,22px)/1.24 DM,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.fcTag{margin-block:3cqw 6cqw;padding-top:3.5cqw;border-top:2px dashed #15141978;font-size:clamp(13px,3.6cqw,18px)}
+.fcTag b,.fcTag span{flex:none;white-space:nowrap}
+.fcTag span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fcBoard,.fcRows{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fcBoard{padding-top:6px}
+.fcIntro{align-items:baseline;gap:6px}
+.fcIntro h2{font-size:clamp(22px,2.15vw,30px)}
+.fcNumbers,.fcTotals{display:grid;grid-template-columns:minmax(52px,auto) 99px;gap:18px;justify-items:end;font-variant-numeric:tabular-nums;color:#bfbdc6}
+.fcNumbers{font-size:14px}
+.fcTotals{font-size:16px}
+.fcTotals strong,.fcTotals .fcActual{font-size:20px;font-weight:bold;letter-spacing:-.6px;color:var(--ink)}
+.fcBoard:has(#fcCompare[aria-pressed=true]) .fcTotals strong{color:#c4c2cd;font-size:16px}
+.fcRows{flex:1;justify-content:space-evenly}
+.fcRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;align-items:center}
+.fcWho{gap:13px;min-width:0}
+.fcRank{color:var(--muted);width:21px;flex:none}
+.fcWho img{flex:none;border-radius:12px;width:43px;height:43px;grid-row:span 2;margin-bottom:-10px}
+.fcName{font-size:21px;letter-spacing:-.8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.fcUp{color:var(--mint)}.fcDown{color:#ff987a}.fcEven{color:var(--muted)}
+.fcTrack{grid-column:1/-1;margin-left:90px;height:8px;border-radius:8px;overflow:hidden;background:#2c2c31}
+.fcGain,.fcNow{height:100%;border-radius:8px;min-width:2px}
+.fcGain{background:repeating-linear-gradient(-55deg,var(--fc-accent) 0px 2px,transparent 2px 5px)}
+.fcNow{background:var(--fc-accent)}
+.fcKey{font-size:13px;gap:15px;flex-wrap:wrap}
+.fcKey span{gap:6px}
+.fcKey span:before{content:'';width:18px;height:8px;background:var(--mint);border-radius:6px}
+.fcKey span+span:before{background:repeating-linear-gradient(-55deg,var(--mint) 0 2px,transparent 2px 5px)}
+.fcFooter{flex-wrap:wrap;gap:12px}
+.fcFooter .outline{font-size:13px;min-height:38px}
+.fcRule{margin-top:24px;line-height:1.45;font-size:14px;max-width:73ch}
+@media(max-width:960px){
+ .fcWho{gap:8px}.fcTrack{margin-left:78px}
+ .fcNumbers,.fcTotals{grid-template-columns:minmax(44px,auto) 83px;gap:10px}
+ .fcName{font-size:18px}.fcTotals strong,.fcTotals .fcActual{font-size:17px}
+ .fcMove,.fcNumbers,.fcKey{font-size:12px}
+ .fcFooter{gap:10px}.fcKey{gap:9px}
+}
+@media(max-width:740px){
+ .fcView{grid-template-columns:minmax(0,1fr)}
+ .fcFocus{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;min-height:0;padding:16px 18px;gap:13px;border-radius:18px}
+ .fcFlag,.fcTag,.fcCopy{margin:0}.fcFlag,.fcTag{grid-column:1/-1;font-size:13px}.fcCopy h2{font-size:clamp(24px,7cqw,38px)}
+ .fcFlag{padding:0 0 10px}.fcTag{padding-top:10px}
+ .fcEmblem{margin-left:-40px;transform:scale(1.27)}
+ .fcBoard{gap:13px;padding:0}.fcRows{gap:18px}
+ .fcTimeline{gap:10px;margin-bottom:16px}
+ .fcLeft,.fcDate{font-size:12px}.fcSub{font-size:14px}
+ .fcControls select{font-size:13px;padding:10px 6px}
+ .fcBar{gap:13px;margin-bottom:15px}
+ .fcRule{margin-top:16px;font-size:13px}
+ .pModes button{padding:5px 12px;font-size:13px;gap:6px}
+}
+@media(max-width:490px){
+ .fcBoard{gap:20px}.fcIntro h2{font-size:20px;letter-spacing:-.9px}
+ .fcNumbers,.fcTotals{grid-template-columns:minmax(35px,auto) 67px;gap:6px;font-size:12px}
+ .fcTotals strong,.fcTotals .fcActual,.fcBoard:has(#fcCompare[aria-pressed=true]) .fcTotals strong{font-size:15px}
+ .fcMove,.fcRank{font-size:11px}.fcRank{width:15px}
+ .fcWho img{width:29px;height:29px;border-radius:8px;margin:0}
+ .fcName{font-size:15px;letter-spacing:-.4px}
+ .fcTrack{height:6px;margin-left:21px}
+ .fcRow{gap:5px 4px}.fcWho{gap:5px}
+ .fcCopy h2{font-size:26px}.fcFact{font-size:14px}
+ .fcFlag,.fcTag{font-size:12px}
+ .fcFooter .outline{width:100%}
+ .fcLeft{display:none}.fcKey{font-size:13px}
+ .pModes{width:100%}.pModes button{flex:1;white-space:nowrap;padding:7px 5px;font-size:12px}
+}
+@media(max-width:360px){.pModes button svg{display:none}.fcWho img{display:none}.fcName{font-size:14px}.fcRank{display:none}.fcTrack{margin-left:0}.fcIntro h2{font-size:17px}.fcControls{gap:6px}.fcControls select{font-size:12px}}
+.fcCopy .fcFact{color:inherit}
+.fcRule{max-width:none}
+#policyDialog{width:min(94vw,660px);overscroll-behavior:contain}
+#policyDialog .policyStamp{font:13px Mono,sans-serif;color:var(--mint);line-height:1.4}
+#policyDialog p,#policyDialog li{line-height:1.52;margin:10px 0;color:#d1d0d8;font-size:15px}
+#policyDialog p:first-of-type{font-size:17px;color:var(--ink)}
+#policyDialog ul{padding-left:19px}
+#policyDialog li::marker{color:var(--lilac)}
+#policyDialog h3{font-size:20px;margin-top:22px}
+#policyGate{font-size:13px;color:var(--lilac);margin-left:25px}
+@media(min-width:961px) and (max-height:840px){
+ #extra:has(.pModes){margin-top:20px}
+ .pModes{margin-bottom:16px}
+ .fcBar{margin-bottom:14px}.fcTimeline{margin-bottom:16px;padding-top:12px}
+ .fcRule{margin-top:16px}.fcBoard{gap:10px}
+}

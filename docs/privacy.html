@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A private recap of your browsing habits. Replay your months, discover your top sites, and guess what comes next.">
+<meta name="theme-color" content="#101013">
+<title>Privacy policy | Browser Wrapped</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="shell site-header">
+<a class="brand" href="./" aria-label="Browser Wrapped home"><img src="assets/icon.png" width="39" height="39" alt=""><span>browser<span class="brand-accent">wrapped.</span></span></a>
+<nav aria-label="Main navigation"><a href="index.html#features">Features</a><a href="demo.html">Demo</a><a href="privacy.html">Privacy</a><a class="nav-download" href="index.html#install">Get the beta <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main" class="shell article"><p class="article-date">Extension v0.5.0 · December 15, 2026</p>
+<h1>Privacy policy</h1>
+<p class="lede">Your browsing data stays in this browser profile. Browser Wrapped has no account, analytics, advertising, cloud sync or upload service. The sample uses fictional visits.</p>
+<h2>Browser history</h2>
+<p>If you grant history access, the extension reads web addresses, visit times and visit details when building or refreshing your recap. It groups visits by site, date, hour and recognized page sections. It only uses the recorded history of this browser, skipping embedded frames and visits marked as coming from other devices. Browser Wrapped never edits history.</p>
+<p>Full URLs, page titles, search terms and individual visit logs are not saved by Browser Wrapped. Recognized sections such as /avatar can appear in the recap. Catalog item numbers used to calculate a badge are discarded after counting. Site icons come from the extension, generated initials or your chosen pictures.</p>
+<h2>Forecasts and saved predictions</h2>
+<p>Monthly forecasts use the already loaded recap. They do not start background checks. Saving a personal prediction opts the chosen site into periodic checks. A check searches local history for the domain and counts eligible visits to that site within the specified dates.</p>
+<p>While you have history access and a prediction can still be scored, an alarm requests a check every 12 hours. Checks also run at browser startup, when the extension opens or becomes visible, when access returns and when an open recap reaches a reveal date. Closing the recap tab does not stop these checks. Browser downtime or sleep can delay them.</p>
+<p>A prediction stores the site, a local ID, your guess, mode, grouping, dates, running total, last check and result status in local IndexedDB. Exclusions and masks do not cancel a prediction. Choose Predict → Remove to stop and delete it.</p>
+<p>Clearing history leaves saved counts in place. A detected full history clear, loss of access, a gap over 60 days or a failed final lookup can make a prediction unscorable. Counting then stops for that guess, even after reconnecting. Individual visits deleted before a check may be missed.</p>
+<p>If only incomplete guesses remain, a local alarm can mark the next reveal without reading history. Disconnecting history or removing every pending guess cancels the alarm. You can still open incomplete results on the reveal date while disconnected.</p>
+<h2>Local settings and saved months</h2>
+<p>Local storage can hold your settings, welcome dismissal, optional display name, scaled images, mask and exclusion lists, collected badge IDs and prediction defaults. Saved months contain top sites, counts, daily totals, story highlights and optional named page groups. Anyone with access to your browser profile may be able to see this information.</p>
+<p>Saved records remain until removed, even if you disconnect or clear browsing history. Removing the extension or clearing its stored data can also remove those records.</p>
+<h2>Your controls</h2>
+<ul><li>Use the question mark menu to disconnect history. On the start screen, choose My predictions to delete guesses after disconnecting.</li><li>Open Saved months, choose a snapshot and select Saved to delete it.</li><li>Use Customize, Site settings, Exclusions and Badges to remove images, masks, exclusions or collected badges. Streamer mode hides labels on screen and preserves visit totals. It does not erase entries.</li><li>Images and bug report drafts are created locally. Closing the report clears its draft. Review downloads and clipboard contents before sharing. Downloaded files stay where you save them.</li></ul>
+<h2>Project website</h2><p>This static website does not include analytics, accounts, advertising or tracking scripts. The demo uses fictional browsing history. GitHub Pages, the intended website host, may process ordinary request metadata according to its <a class="textlink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p><a class="textlink" href="index.html">Return to the homepage ↗</a></main>
+<footer class="shell footer"><a class="brand" href="./"><img src="assets/icon.png" width="33" height="33" alt=""><span>browser<span class="brand-accent">wrapped.</span></span></a><div class="footer-links"><a href="https://github.com/lumi-purr/Browser-Wrapped">GitHub ↗</a><a href="changelog.html">Release notes</a><a href="privacy.html">Privacy</a></div><p>Created by lumi · Independent browser extension.</p></footer>
+</body>
+</html>

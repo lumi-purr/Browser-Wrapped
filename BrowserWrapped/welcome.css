@@ -1,0 +1,69 @@
+#bwGuide{width:min(510px,94%)}
+#bwGuide .dialogHead{margin-bottom:18px}
+#bwGuide h3,#bwGuide p{margin:0}
+#bwGuide h3{margin-top:18px;margin-bottom:5px}
+#bwGuide .guideArt{color:#141316;border-radius:16px;overflow:hidden}
+#bwGuide .guideArt svg{width:100%;height:auto;display:block}
+#bwGuide .guideArt text{font:700 26px Space,sans-serif;letter-spacing:-1px}
+#guideWalk[data-step="0"] .guideArt{background:#baa2ff}
+#guideWalk[data-step="1"] .guideArt{background:#ff9977}
+#guideWalk[data-step="2"] .guideArt{background:#caff54}
+#guideWalk:not([data-step="0"]) #guideChart,#guideWalk:not([data-step="1"]) #guideReel,#guideWalk:not([data-step="2"]) #guideDate{display:none}
+#guideStep{margin-top:21px}
+#guideWalk #guideHeading{font:700 clamp(22px,5.5vw,27px)/1.12 Space,sans-serif;letter-spacing:-1.1px;margin:8px 0 10px}
+#guideWalk .actions{justify-content:space-between}
+#guideNext{min-width:108px}
+#guideChanges .guideEarlier{border-top:1px solid #424248;padding-top:16px;color:var(--lilac)}
+#guideReport label{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
+#guideDraft{resize:vertical;display:block;width:100%;height:clamp(150px,32vh,300px);border-radius:13px;background:var(--bg);color:var(--ink);font:14px/1.45 DM,sans-serif;padding:14px 16px;border:1px solid #494951}
+#guideReport #guideStatus{margin-top:14px;display:block;font-size:13px;line-height:1.5}
+@media (max-height:550px){
+ #bwGuide .guideArt svg{max-height:92px}
+}
+
+/* First visit. The existing history, guess and sample actions stay above this invitation. */
+main:has(#gate:not([hidden]) #welcome){margin-top:clamp(24px,7vh,90px)}
+#gate:has(#welcome){width:100%;container-type:inline-size}
+#gate:has(#welcome) .actions{margin-top:22px;gap:12px 22px}
+#gate:has(#welcome) #privacy{margin-top:14px}
+#welcome{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:15px 18px;margin-top:24px;border-radius:19px;background:#262331;border:1px solid #484056}
+#welcome>svg{width:100%;height:auto}
+#welcome h2{font-size:21px;letter-spacing:-.8px;margin:0 0 4px}
+#welcome p{font-size:14px;line-height:1.4;margin:0;color:#d9d6e5}
+#welcomeOptions{display:flex;align-items:center;flex-direction:column;gap:5px}
+#welcome #tourStart{min-height:38px;padding:0 16px;background:var(--lilac);color:var(--dark);border-radius:22px;white-space:nowrap}
+#welcome #tourStart:hover{background:#d4c5ff}
+#welcomeSkip{min-width:56px;color:#c4bfce;font-size:13px}
+#welcomeSkip:hover{color:var(--ink)}
+@container (max-width:430px){
+ #welcome{grid-template-columns:54px 1fr;gap:10px 14px}
+ #welcomeOptions{grid-column:2;flex-direction:row;gap:10px}
+}
+@container (max-width:303px){
+ #welcome{padding:14px}
+ #welcomeOptions{grid-column:1/-1;justify-content:center}
+}
+@media(max-width:740px){
+ main:has(#gate:not([hidden]) #welcome){margin-top:14px;gap:22px}
+ #gate:has(#welcome) .actions{gap:9px 16px}
+}
+@media(max-height:740px) and (min-width:741px){
+ main:has(#gate:not([hidden]) #welcome){margin-top:26px}
+ #gate:has(#welcome) h1{font-size:clamp(42px,4.6vw,62px);margin:14px 0}
+ #welcome{margin-top:16px;padding:11px 14px}
+}
+
+/* Keep the help tools easy to find above the full reference. */
+#helpBox .guideActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#helpBox .guideActions button{min-height:40px;padding:6px 9px;white-space:normal}
+#guideIndex{border-radius:14px;background:#26262d;margin:16px 0 20px}
+#guideIndex summary{display:flex;align-items:center;gap:10px;font-weight:700;padding:15px 16px;cursor:pointer;border-radius:inherit}
+#guideIndex summary:hover{color:var(--mint)}
+#guideIndex summary svg:first-child{color:var(--lilac)}
+#guideIndex summary svg:last-child{margin-left:auto}
+#guideIndex[open] summary svg:last-child{transform:rotate(90deg)}
+#guideIndex dl{margin:0;padding:0 16px 18px;font-size:15px}
+#guideIndex dt{font-weight:700;color:var(--lilac);margin:13px 0 4px}
+#guideIndex dt:first-child{margin-top:0}
+#guideIndex dd{line-height:1.5;color:#d2d0da;margin:0}
+#guideChanges .eyebrow.guideEarlier{margin-top:22px}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Wrapped</title>
+<link rel="icon" type="image/png" href="icons/48.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="matches.css">
+<link rel="stylesheet" href="guess.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="insights.css">
+<link rel="stylesheet" href="sharing.css">
+<link rel="stylesheet" href="personal.css">
+<link rel="stylesheet" href="predictions.css">
+<link rel="stylesheet" href="forecast.css">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 1 1 4.6 2.54c-1.15.64-1.6 1.05-1.6 2.22M12 17h.02"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 19 16M20 4v7h-7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="fullIcon" viewBox="0 0 24 24"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4m-6 0H5v-4"/></symbol>
+  <symbol id="listIcon" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" /></symbol>
+  <symbol id="tool-overview" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM14 14h7v7h-7ZM3 14h7v7H3Z"/></symbol>
+  <symbol id="tool-rankings" viewBox="0 0 24 24"><path d="M3 20v-9h5v9m1.5 0V4h5v16m1.5 0v-6h5v6M2 20h20"/></symbol>
+  <symbol id="tool-race" viewBox="0 0 24 24"><path d="M4 21V4m1 1c5-5 10 4 15-1v10c-5 5-10-4-15 1"/></symbol>
+  <symbol id="tool-rivals" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+  <symbol id="tool-guess" viewBox="0 0 24 24"><path d="M7 4.5 15 3l2 16-9 1.5ZM6 7H3l2 14 3-.5M19 6h2l-1 14h-2m-7-8 1-2.2 1.5 1.9-1 2.2Z"/></symbol>
+  <symbol id="tool-records" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5M12 14v5m-5 2h10m-8-1h6"/></symbol>
+  <symbol id="tool-badges" viewBox="0 0 24 24"><path d="M12 2a7 7 0 1 1 0 14 7 7 0 1 1 0-14Zm-4 13-1 7 5-3 5 3-1-7M12 6v6m-3-3h6"/></symbol>
+  <symbol id="tool-predict" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z M20 2v4m-2-2h4M4 18v4m-2-2h4"/></symbol>
+  <symbol id="tool-year" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+  <symbol id="tool-tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-5 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+  <symbol id="tool-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></symbol>
+  <symbol id="tool-hide" viewBox="0 0 24 24"><path d="m3 3 18 18M6.2 6.2Q4 8 2 12c4 6 9 8 15 5M10 5q7-1 12 7l-2 3M10 10a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="tool-search" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM16 16l5 5"/></symbol>
+  <symbol id="brand" viewBox="0 0 44 42"><path d="M4 10c12 0 17-11 36-5M4 22c12 0 17-11 36-5M4 34c12 0 17-11 36-5" stroke-width="6.7" stroke-linecap="round"/></symbol>
+</svg>
+<div class="shell">
+  <header>
+    <div class="wordmark"><svg class="logo"><use href="#brand"/></svg>Browser Wrapped</div>
+    <nav id="picker" aria-label="Choose dates" hidden>
+      <button id="prev" class="circle" title="Previous available month" aria-label="Previous available month"><svg class="back"><use href="#chev"/></svg></button>
+      <div class="pick">
+        <button id="period" aria-expanded="false" aria-controls="dateBox"><span id="currentMonth">Month</span><svg class="down"><use href="#chev"/></svg></button>
+        <div id="dateBox" hidden>
+          <div id="kinds" aria-label="Group visits by">
+            <button data-kind="week">Week</button><button data-kind="month">Month</button><button data-kind="year">Year</button><button data-kind="custom">Custom</button>
+          </div>
+          <div id="months"></div>
+          <form id="dateForm" hidden>
+            <label>From<input id="fromDay" type="date" required></label>
+            <label>Through<input id="toDay" type="date" required></label>
+            <p id="rangeHint" role="status"></p>
+            <button class="primary" type="submit">Show recap</button>
+          </form>
+          <button id="allDates">All available history</button>
+        </div>
+      </div>
+      <button id="next" class="circle" title="Next available month" aria-label="Next available month"><svg><use href="#chev"/></svg></button>
+    </nav>
+    <div class="tools">
+      <button class="outline" id="save" hidden><svg><use href="#bookmark"/></svg><span>Save month</span></button>
+      <button class="outline" id="leaveDemo" hidden>Exit sample</button>
+      <span id="demoFlag" hidden>Sample data</span>
+      <button id="tune" class="circle" aria-label="Customize" title="Customize" hidden><svg aria-hidden="true"><use href="#tool-tune"/></svg></button>
+      <button class="circle" id="help" title="How it works & privacy" aria-label="How it works and privacy"><svg><use href="#question"/></svg></button>
+    </div>
+  </header>
+  <div id="toolbar" hidden>
+    <div id="views" aria-label="Explore your recap"></div>
+    <button id="filters" title="Choose excluded sites"><svg aria-hidden="true"><use href="#tool-filter"/></svg><span>Exclusions</span><b hidden>0</b></button>
+  </div>
+  <section id="extra" hidden></section>
+  <main>
+    <section class="cover" aria-label="Period summary">
+      <template id="sticker"><svg width="456" height="302" viewBox="0 0 456 302" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle fill="#16151a" cx="2.5" cy="2.5" r=".95"/></pattern>
+</defs>
+<g transform="translate(248 146) rotate(-21)">
+<ellipse cx="-24" cy="7" rx="300" ry="60" fill="url(#dots)"/>
+</g>
+<ellipse cx="217" cy="151" rx="297" ry="93" stroke="#131214" stroke-width="2.4" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="279" ry="83" stroke="#131214" stroke-width="3.0999999999999996" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="261" ry="73" stroke="#131214" stroke-width="3.8" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="243" ry="63" stroke="#131214" stroke-width="4.5" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="225" ry="53" stroke="#131214" stroke-width="5.199999999999999" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="207" ry="43" stroke="#131214" stroke-width="5.9" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="189" ry="33" stroke="#131214" stroke-width="6.6" transform="rotate(-24 217 151)"/>
+<ellipse cx="217" cy="151" rx="171" ry="23" stroke="#131214" stroke-width="7.299999999999999" transform="rotate(-24 217 151)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#fffdf7" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(79 70) rotate(-8) scale(1.25)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#151417" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(117 44) rotate(6) scale(0.5)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#fffdf7" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(389 201) rotate(9) scale(1.3333333333333333)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#151417" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(82 246) rotate(12) scale(0.5416666666666666)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#fffdf7" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(306 26) rotate(-4) scale(0.5)"/>
+<path d="M0 -24Q3 -3 21 0Q3 3 0 24Q-3 3 -21 0Q-3 -3 0 -24Z" fill="#151417" stroke="#131214" stroke-width="2.5" stroke-linejoin="round" transform="translate(364 234) rotate(0) scale(0.4166666666666667)"/>
+<g transform="translate(211 139) rotate(-14)">
+<path d="M78.938 -25.648 C129.096 -42.781 129.096 42.781 78.938 25.648 C129.587 41.27 79.295 110.491 48.786 67.148 C80.58 109.558 -0.794 135.998 0.0 83.0 C0.794 135.998 -80.58 109.558 -48.786 67.148 C-79.295 110.491 -129.587 41.27 -78.938 25.648 C-129.096 42.781 -129.096 -42.781 -78.938 -25.648 C-129.587 -41.27 -79.295 -110.491 -48.786 -67.148 C-80.58 -109.558 0.794 -135.998 -0.0 -83.0 C-0.794 -135.998 80.58 -109.558 48.786 -67.148 C79.295 -110.491 129.587 -41.27 78.938 -25.648Z" fill="#141315" stroke="#141315" stroke-width="4" transform="translate(-2 8)" />
+<path d="M78.938 -25.648 C129.096 -42.781 129.096 42.781 78.938 25.648 C129.587 41.27 79.295 110.491 48.786 67.148 C80.58 109.558 -0.794 135.998 0.0 83.0 C0.794 135.998 -80.58 109.558 -48.786 67.148 C-79.295 110.491 -129.587 41.27 -78.938 25.648 C-129.096 42.781 -129.096 -42.781 -78.938 -25.648 C-129.587 -41.27 -79.295 -110.491 -48.786 -67.148 C-80.58 -109.558 0.794 -135.998 -0.0 -83.0 C-0.794 -135.998 80.58 -109.558 48.786 -67.148 C79.295 -110.491 129.587 -41.27 78.938 -25.648Z" fill="#d0ff4d" stroke="#141315" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="-19" cy="-22" rx="8" ry="20" fill="#141315"/>
+<ellipse cx="19" cy="-22" rx="8" ry="20" fill="#141315"/>
+<path d="M-52 5C-38 65 38 65 52 5M-60 9L-44 2M60 9L44 2" stroke="#141315" stroke-width="7.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(281 169) rotate(-9)" stroke-linejoin="round">
+<path d="M0 0V81L20 62L38 99L56 90L37 54H66Z" fill="#131214" stroke="#131214" stroke-width="6" transform="translate(1 5)"/>
+<path d="M0 0V81L20 62L38 99L56 90L37 54H66Z" fill="#fffdfa" stroke="#131214" stroke-width="5"/>
+</g>
+</svg></template>
+      <img width="456" height="302" id="hero" alt="">
+      <div class="coverBase">
+        <div id="stats" hidden>
+          <div id="count"></div>
+          <div id="summary"></div>
+        </div>
+        <div id="tagline">Your month<br>online.</div>
+        <div class="stamp" aria-hidden="true"><div class="barcode"></div><span id="serial">BW / VOL. 01</span></div>
+      </div>
+    </section>
+    <section id="gate" class="gate">
+      <div class="eyebrow" id="gLabel">Browser Wrapped</div>
+      <h1 id="gTitle">What made<br>your top 5?</h1>
+      <p id="gText">See which sites you visit most, month by month. Allow access to the history in this browser to build your recap on this device.</p>
+      <progress id="progress" max="100" aria-label="Counting visits" hidden></progress>
+      <div class="actions">
+        <button id="start" class="primary">See my top 5 <svg><use href="#go"/></svg></button>
+        <button id="guessFirst" class="link">Guess first</button>
+        <button id="unhideAll" class="primary" hidden>Edit exclusions</button>
+        <button id="sample" class="link">Try a sample</button>
+        <button id="tourStart" class="link">Quick tour</button>
+        <button id="myPredictions" class="link" hidden>My predictions</button>
+        <button id="archives" class="link" hidden>Saved months</button>
+      </div>
+      <p class="note" id="privacy"><svg><use href="#lock"/></svg>No uploads. Background checks only for saved predictions.</p>
+      <button class="link" id="policyGate" aria-haspopup="dialog">Privacy policy</button>
+    </section>
+    <section id="ranking" hidden>
+      <div class="topline">
+        <h1 id="rankTitle">Your top 5</h1>
+        <div class="rankActions">
+          <div id="playGroup">
+            <button id="wrappedPlay" aria-label="Play Wrapped"><svg><use href="#playIcon"/></svg><span>Play<span class="widePlay"> Wrapped</span></span></button>
+            <button id="quickPick" aria-label="Jump to a slide" title="Jump to a slide" aria-expanded="false" aria-controls="quickSlides"><svg class="down"><use href="#chev"/></svg></button>
+            <div id="quickSlides" class="slideMenu" hidden></div>
+          </div>
+          <button id="export" class="outline" aria-label="Export card" title="Export card"><svg><use href="#download"/></svg><span>Export</span></button>
+        </div>
+      </div>
+      <ol id="sites"></ol>
+    </section>
+    <section id="daily" hidden>
+      <div class="graphTitle">
+        <h2 id="graphHeading">Daily visits</h2>
+        <div id="dayLabel"><span id="dayWord">Busiest day</span><b id="dayDate"></b><span id="dayTotal"></span></div>
+      </div>
+      <div id="graph" tabindex="0" role="slider" aria-label="Visits by day. Use the arrow keys to explore." aria-valuemin="1" aria-orientation="horizontal"></div>
+      <div id="axis" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer hidden>
+    <button id="details" class="link"><svg><use href="#lock"/></svg><span></span></button>
+    <button id="refreshButton" class="link"><svg><use href="#refresh"/></svg><span>Refresh</span></button>
+  </footer>
+</div>
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dialogHead"><h2 id="setTitle">Customize</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <form id="personalize">
+    <div class="editor">
+      <div class="settingsFields">
+        <label>Display name<input type="text" maxlength="28" autocomplete="off" id="nickname" placeholder="Optional"></label>
+        <div>
+          <b>Colors</b>
+          <div id="swatches"></div>
+        </div>
+        <div class="double">
+          <label>Commentary<select id="intensity"><option value="friendly">Friendly</option><option value="playful">Playful</option><option value="ruthless">Ruthless</option></select></label>
+          <label>Transitions<select id="transition"><option value="slide">Slide</option><option value="pop">Pop</option><option value="dissolve">Dissolve</option><option value="none">None</option></select></label>
+        </div>
+        <label>Default export design<select id="cardKind"><option value="classic">Classic · Portrait</option><option value="poster">Poster · Square</option><option value="story">Story · Vertical</option></select></label>
+        <label class="startGuess"><input type="checkbox" id="noSpoilers">Start in Guess mode to hide the answers</label>
+        <button type="button" id="siteSettings" class="outline">Site settings</button>
+      </div>
+      <div class="previewPane">
+        <div id="look"><div id="photoLayer"></div><img id="lookImg" alt=""><div id="lookCaption"><span></span><strong></strong></div></div>
+        <b>Slideshow background</b>
+        <div class="uploader">
+          <button type="button" id="uploadPic" class="outline">Choose image</button><button type="button" class="link" id="resetPic">Remove</button>
+          <input type="file" hidden accept="image/jpeg,image/png,image/webp" id="photo">
+        </div>
+        <p class="micro">JPG, PNG or WebP. A scaled copy stays in this browser.</p>
+      </div>
+    </div>
+    <div id="prefStatus" role="alert"></div>
+    <div class="bottomActions"><button type="button" class="link" id="resetPrefs">Restore defaults</button><button type="submit" class="primary" id="applyPrefs">Apply changes</button></div>
+  </form>
+</dialog>
+<dialog id="excludeDialog" aria-labelledby="exTitle">
+  <div class="dialogHead"><h2 id="exTitle">Excluded sites</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <p>Remove a website from live recap stats. In split mode you can also exclude one subdomain. Saved months and prediction counters stay separate.</p>
+  <form id="exForm">
+    <input id="domainToHide" type="text" autocomplete="off" maxlength="255" placeholder="example.com" aria-label="Website to exclude" list="domainHints" required><datalist id="domainHints"></datalist>
+    <button type="submit" class="primary">Add</button>
+  </form>
+  <div id="exStatus" role="status"></div>
+  <div id="exList"></div>
+  <div class="bottomActions">
+    <button id="clearEx" class="link">Clear list</button><button id="applyEx" class="primary">Apply exclusions</button>
+  </div>
+</dialog>
+<dialog id="predictionDialog" aria-labelledby="predictionTitle">
+  <div class="dialogHead"><h2 id="predictionTitle">My predictions</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <div id="predictionBody"></div>
+</dialog>
+<dialog id="policyDialog" aria-labelledby="policyTitle">
+  <div class="dialogHead"><h2 id="policyTitle">Privacy policy</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <div class="policyStamp">Browser Wrapped 0.5.0 · December 15, 2026</div>
+<p>Your browsing data stays in this browser profile. Browser Wrapped has no account, analytics, advertising, cloud sync or upload service. The sample uses fictional visits.</p>
+<h3>Browser history</h3>
+<p>If you grant history access, the extension reads web addresses, visit times and visit details when building or refreshing your recap. It groups visits by site, date, hour and recognized page sections. It only uses the recorded history of this browser, skipping embedded frames and visits marked as coming from other devices. Browser Wrapped never edits history.</p>
+<p>Full URLs, page titles, search terms and individual visit logs are not saved by Browser Wrapped. Recognized sections such as /avatar can appear in the recap. Catalog item numbers used to calculate a badge are discarded after counting. Site icons come from the extension, generated initials or your chosen pictures.</p>
+<h3>Forecasts and saved predictions</h3>
+<p>Monthly forecasts use the already loaded recap. They do not start background checks. Saving a personal prediction opts the chosen site into periodic checks. A check searches local history for the domain and counts eligible visits to that site within the specified dates.</p>
+<p>While you have history access and a prediction can still be scored, an alarm requests a check every 12 hours. Checks also run at browser startup, when the extension opens or becomes visible, when access returns and when an open recap reaches a reveal date. Closing the recap tab does not stop these checks. Browser downtime or sleep can delay them.</p>
+<p>A prediction stores the site, a local ID, your guess, mode, grouping, dates, running total, last check and result status in local IndexedDB. Exclusions and masks do not cancel a prediction. Choose Predict → Remove to stop and delete it.</p>
+<p>Clearing history leaves saved counts in place. A detected full history clear, loss of access, a gap over 60 days or a failed final lookup can make a prediction unscorable. Counting then stops for that guess, even after reconnecting. Individual visits deleted before a check may be missed.</p>
+<p>If only incomplete guesses remain, a local alarm can mark the next reveal without reading history. Disconnecting history or removing every pending guess cancels the alarm. You can still open incomplete results on the reveal date while disconnected.</p>
+<h3>Local settings and saved months</h3>
+<p>Local storage can hold your settings, welcome dismissal, optional display name, scaled images, mask and exclusion lists, collected badge IDs and prediction defaults. Saved months contain top sites, counts, daily totals, story highlights and optional named page groups. Anyone with access to your browser profile may be able to see this information.</p>
+<p>Saved records remain until removed, even if you disconnect or clear browsing history. Removing the extension or clearing its stored data can also remove those records.</p>
+<h3>Your controls</h3>
+<ul><li>Use the question mark menu to disconnect history. On the start screen, choose My predictions to delete guesses after disconnecting.</li><li>Open Saved months, choose a snapshot and select Saved to delete it.</li><li>Use Customize, Site settings, Exclusions and Badges to remove images, masks, exclusions or collected badges. Streamer mode hides labels on screen and preserves visit totals. It does not erase entries.</li><li>Images and bug report drafts are created locally. Closing the report clears its draft. Review downloads and clipboard contents before sharing. Downloaded files stay where you save them.</li></ul>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+  <div class="dialogHead"><h2 id="helpTitle">How it works</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <div class="actions"><button class="outline" id="tour">Quick tour</button><button class="outline" id="policyOpen" aria-haspopup="dialog">Privacy policy</button></div>
+  <p id="demoNote" hidden>This sample uses made-up visits. It cannot see your browsing history.</p>
+  <h3>What counts as a visit?</h3>
+  <p>Each web page visit in your browser history counts once, including recorded reloads. We skip frames, internal pages and visits marked as coming from another device. Subdomains usually count together. Ties go in alphabetical order.</p>
+  <h3>How do I pick a date?</h3>
+  <p>Use the date at the top to switch between weeks starting on Monday, months, calendar years or an inclusive custom range. The latest period may still be underway. Exclusions recalculate live results and leave archives unchanged.</p>
+  <h3>Which months can I see?</h3>
+  <p>Available history and saved months appear in the month picker. Dates use your local time. Older months may be partial. Cleared visits and private browsing cannot be recovered.</p>
+  <h3>What does all time cover?</h3>
+  <p>The all-time slide ranks every eligible visit still in this browser. It shows the actual date range. Saved snapshots stay separate so overlapping visits cannot be counted twice.</p>
+  <h3>How do top pages work?</h3>
+  <p>The pages slide ranks recognizable sections like /avatar, /profile and /watch. Profile IDs are combined. Bare domains, unrecognized paths, search terms and fragments stay off this list. Filter by a site in your top five to see its own pages. You can hide the pages slide in the slide menu.</p>
+  <h3>What is a monthly forecast?</h3>
+  <p>In Predict, open Monthly forecast for a month-end estimate. Choose a pace or rewind a past month to compare estimated ranks with the recorded finish. Forecasts use the visits already in your recap. Only saving your own prediction starts background checks.</p>
+  <h3>How do predictions work?</h3>
+  <p>Predict new visits from the moment you save until the start of your reveal date, using your local time at creation. With ~ on, the guess rounds to the selected step and the actual count stays exact. With ~ off, only the exact number wins. Changing your settings leaves saved predictions as they were.</p>
+  <p>Each prediction keeps the site, settings, dates and a running count on this device. Removing the prediction deletes that record. Clearing history does not erase the record. Full history clears, long gaps or loss of permission can leave a result unscored. Checks stop for that prediction. Individual deletions before a check can affect totals.</p>
+  <h3>What stays on my device?</h3>
+  <p>Settings, exclusions, saved months and any badges you collect stay in this browser profile. Anyone with access to the profile could see them. Use the controls on each screen to remove them. The sample never changes your real preferences.</p>
+  <p>History is read when you open or refresh this view with permission. Saving a prediction also enables background checks for that site. Nothing is sent out. Full addresses and page titles are never saved by this extension. Saved months keep top sites, daily totals and story highlights locally, even after you clear history. Including page groups is optional. Older snapshots without page data still work. Choose Saved to view the latest available history or remove a snapshot.</p>
+  <div class="actions"><button id="revoke" class="outline" hidden>Disconnect history</button><button class="outline" id="library" hidden>Saved months</button></div>
+</dialog>
+<dialog id="archiveBox" aria-labelledby="archiveTitle">
+  <div class="dialogHead"><h2 id="archiveTitle">Save month</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <div id="archiveContent"></div>
+</dialog>
+<dialog id="exportBox" aria-labelledby="exportTitle">
+  <div class="dialogHead"><h2 id="exportTitle">Export card</h2><button class="circle close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+  <div class="exportBody">
+    <canvas width="1080" height="1350" id="card" aria-label="Preview of your export"></canvas>
+    <div class="options">
+      <h3>Sites to show</h3>
+      <div id="visibleSites"></div>
+      <label class="counts"><input type="checkbox" id="include" checked>Include visit counts</label>
+      <p>Unchecked sites are masked on the image. Your card saves to this device.</p>
+      <button id="downloadCard" class="primary"><svg><use href="#download"/></svg>Download PNG</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="player" aria-label="Browser Wrapped slideshow">
+  <div id="segments" aria-label="Slide progress"></div>
+  <div id="playHeader">
+    <div class="wordmark"><svg class="logo"><use href="#brand"/></svg>Browser Wrapped</div>
+    <span id="playDate"></span>
+    <div class="playerButtons">
+      <button id="togglePlay" class="circle" aria-label="Pause" title="Pause"><svg><use href="#pauseIcon"/></svg></button>
+      <button id="expand" class="circle" aria-label="Full screen" title="Full screen"><svg><use href="#fullIcon"/></svg></button>
+      <button id="endShow" class="circle" aria-label="Close slideshow" title="Close slideshow"><svg><use href="#cross"/></svg></button>
+    </div>
+  </div>
+  <div id="stage" aria-live="polite" aria-atomic="true"></div>
+  <div id="playFooter">
+    <div class="slideTools">
+      <button id="openList" class="outline" aria-expanded="false" aria-controls="chapters"><svg><use href="#listIcon"/></svg>Slides</button>
+      <div id="chapters" class="slideMenu" hidden></div>
+      <span id="slideCounter"></span>
+    </div>
+    <div id="cue"></div>
+    <div class="playerButtons">
+      <button id="goBack" class="circle" aria-label="Previous slide" title="Previous slide"><svg class="back"><use href="#chev"/></svg></button>
+      <button id="goNext" class="primary"><span>Next</span><svg><use href="#go"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="suffixes.js"></script>
+<script src="site.js"></script>
+<script src="counter.js"></script>
+<script src="pages.js"></script>
+<script src="history.js"></script>
+<script src="sample.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="prefs.js"></script>
+<script src="dashboard.js"></script>
+<script src="personal.js"></script>
+<script src="forecast.js"></script>
+<script src="predictions.js"></script>
+<script src="insights.js"></script>
+<script src="sharing.js"></script>
+<script src="awards.js"></script>
+<script src="matches.js"></script>
+<script src="guess.js"></script>
+<script src="card.js"></script>
+<script src="voice.js"></script>
+<script src="story.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

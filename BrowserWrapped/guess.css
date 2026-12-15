@@ -1,0 +1,116 @@
+.gg-game{
+  display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
+  column-gap:clamp(35px,5vw,74px);align-items:center;width:100%;
+}
+.gg-cover{
+  container-type:inline-size;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-self:stretch;
+  border-radius:25px;background:var(--lilac);color:var(--dark)
+}
+.gg-cover:after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:url(grain.png);
+  mix-blend-mode:multiply;opacity:.09
+}
+.gg-art svg{display:block;width:100%;height:auto;stroke:var(--dark)}
+.gg-copy{padding:0 7.2cqw 7.5cqw}
+.gg-period{font:3.2cqw Mono,monospace;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.gg-title{font:700 10.7cqw/.99 Space,Arial,sans-serif;letter-spacing:-.078em;margin:2.1cqw 0 3.1cqw;text-wrap:balance}
+.gg-title[tabindex]{font-size:19cqw;line-height:.95;outline:none}
+.gg-copy p{color:inherit;font:400 4.45cqw/1.29 DM,sans-serif;letter-spacing:-.02em;max-width:33ch;text-wrap:pretty}
+.gg-panel{display:grid;min-width:0;align-content:center;row-gap:18px}
+.gg-head,.gg-controls{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gg-head h2{font-size:clamp(30px,3vw,43px);letter-spacing:-.065em}
+.gg-count{font:16px Mono,monospace;color:var(--mint)}
+.gg-fields,.gg-results{padding:0;list-style:none}
+.gg-fields{display:grid;gap:12px}
+.gg-row,.gg-result{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:15px;min-width:0}
+.gg-num{color:var(--muted);font:15px Mono,monospace}
+.gg-cell{position:relative;display:flex;align-items:center;gap:14px;border:1px solid #414149;border-radius:16px;min-width:0;background:#1c1c21;padding:0 14px}
+.gg-cell:focus-within{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+.gg-cell:has([aria-invalid=true]){border-color:#ff9c95;box-shadow:0 0 0 1px #ff9c95}
+.gg-icon,.gg-preview{width:32px;height:32px;display:block;flex-shrink:0}
+.gg-preview>span{
+  border-radius:10px;border:1px dashed #64646a;display:grid;place-items:center;
+  height:100%;color:var(--muted);font:700 18px Space,sans-serif
+}
+.gg-input{min-width:0;width:100%;font:700 18px DM,sans-serif;color:var(--ink);background:none;outline:0;border:none;padding:0;height:56px;letter-spacing:-.4px}
+.gg-input::placeholder{font-size:16px;font-weight:400;color:var(--muted)}
+.gg-moves{display:flex;align-items:center;gap:6px}
+.gg-move{height:35px;width:35px;border:1px solid var(--line)}
+.gg-move:hover:enabled{background:#303034}
+.gg-move:last-child svg{transform:rotate(180deg)}
+.gg-popup{
+  position:absolute;z-index:4;inset:calc(100% + 7px) 0 auto;
+  background:#26262c;border:1px solid #47474f;padding:5px;
+  border-radius:15px;box-shadow:0 12px 35px #08080aa1
+}
+.gg-popup.gg-above{inset:auto 0 calc(100% + 7px)}
+.gg-choice{display:flex;align-items:center;gap:11px;font-weight:700;cursor:pointer;padding:9px 10px;min-width:0;border-radius:11px}
+.gg-choice[aria-selected=true],.gg-choice:hover{background:#38383f;color:var(--mint)}
+.gg-choice .gg-icon{width:24px;height:24px}
+.gg-choice span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.gg-notice{font-size:14px;color:var(--muted)}
+.gg-notice.gg-alert{color:#ffada7}
+.gg-controls .primary:hover{background:color-mix(in srgb,var(--mint),white 28%)}
+.gg-columns,.gg-result{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.22fr);gap:15px}
+.gg-columns span:first-child{grid-column:2}
+.gg-columns{color:var(--muted);font:14px DM,sans-serif}
+.gg-result{animation:gg-show .34s ease both;animation-delay:var(--gg-delay);padding:15px 0;border-top:1px solid var(--line)}
+.gg-text{display:grid;gap:4px;min-width:0}
+.gg-text strong{min-width:0;overflow-wrap:anywhere;font-size:clamp(16px,1.5vw,20px);letter-spacing:-.04em}
+.gg-text span{color:var(--muted);font-size:14px}
+.gg-exact .gg-outcome{color:var(--mint)}
+.gg-close .gg-outcome{color:var(--lilac)}
+.gg-answer{display:flex;align-items:center;gap:12px;min-width:0}
+.gg-answer .gg-icon{width:38px;height:38px}
+@keyframes gg-show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1020px){
+  .gg-game{grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:clamp(20px,3vw,32px)}
+  .gg-copy p{font-size:max(4.45cqw,15px)}
+  .gg-period{font-size:max(3.2cqw,11px)}
+  .gg-row,.gg-result,.gg-columns{gap:10px}
+  .gg-panel{row-gap:15px}
+  .gg-cell{padding:0 10px;gap:10px}
+  .gg-input{height:49px}
+  .gg-result{padding:12px 0}
+  .gg-answer{gap:8px}
+  .gg-answer .gg-icon{width:32px;height:32px}
+}
+@media(max-width:740px){
+  .gg-game{grid-template-columns:minmax(0,1fr);gap:23px}
+  .gg-cover{flex-direction:row;align-items:center;border-radius:18px}
+  .gg-art{width:41%;flex-shrink:0}
+  .gg-copy{width:59%;padding:5.5cqw 5cqw 5.5cqw 2cqw}
+  .gg-title{font-size:7cqw;margin:1.4cqw 0 1.9cqw}
+  .gg-title[tabindex]{font-size:10cqw}
+  .gg-copy p{font-size:clamp(13px,3.45cqw,16px)}
+  .gg-period{font-size:clamp(10px,2.7cqw,13px)}
+  .gg-row,.gg-result,.gg-columns{gap:9px}
+  .gg-row{grid-template-columns:18px minmax(0,1fr) auto}
+  .gg-result,.gg-columns{grid-template-columns:18px minmax(0,1fr) minmax(0,1.24fr)}
+  .gg-cell{padding:0 10px;gap:9px;border-radius:12px}
+  .gg-preview,.gg-icon{width:26px;height:26px}
+  .gg-num{font-size:13px}
+  .gg-head h2{font-size:27px}
+  .gg-input{font-size:16px}
+  .gg-input::placeholder{font-size:14px;letter-spacing:-.04em}
+  .gg-move{width:32px;height:36px}
+  .gg-moves{gap:4px}
+  .gg-text strong{font-size:15px}
+  .gg-answer .gg-icon{width:26px;height:26px}
+  .gg-text span{font-size:13px}
+  .gg-notice{font-size:13px}
+}
+@media(max-width:405px){
+  .gg-answer .gg-icon{display:none}
+  .gg-result,.gg-columns{grid-template-columns:18px repeat(2,minmax(0,1fr))}
+  .gg-cell{padding:0 8px;gap:7px}
+  .gg-preview,.gg-icon{width:23px;height:23px}
+  .gg-preview>span{font-size:15px;border-radius:8px}
+  .gg-count{font-size:14px}
+  .gg-moves{gap:1px}
+  .gg-move{height:34px;width:29px;border:none}
+  .gg-input::placeholder{font-size:13px}
+  .gg-controls .outline{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){.gg-result{animation:none!important}}
